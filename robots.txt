@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.kgauto.repair/sitemap.xml
+Sitemap: https://www.kgauto.repair/sitemap-index.xml

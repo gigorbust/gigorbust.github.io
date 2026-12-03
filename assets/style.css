@@ -458,7 +458,7 @@ a.row:hover h3{color:var(--accent-ink)}
   margin-left:38px;background:var(--livery);background-size:100% 100%}
 .kg-stripe i{display:none}
 @media(max-width:720px){.kg-stripe{width:44px;margin-left:26px}}
-@media(max-width:400px){.kg-stripe{display:none}}
+@media(max-width:400px){.kg-stripe{width:28px;margin-left:8px}}
 
 /* Hero livery — a single six-band swoop, generated as SVG so it stays crisp and
    carries its own grain. Not a repeating field: one statement, bottom-left to
@@ -477,7 +477,7 @@ a.row:hover h3{color:var(--accent-ink)}
                       to{transform:translate(0,0);opacity:1}}}
 .statline{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .statline .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
-.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;z-index:1}
+.featured{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;position:relative;z-index:1}
 .qcard{position:relative;break-inside:avoid;border:1px solid var(--line);background:var(--bg-2);
   padding:28px 26px;margin:0 0 18px;border-radius:22px;corner-shape:squircle;overflow:hidden;
   transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
@@ -585,6 +585,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem;col
    brand color is reserved for the review wall. 40px targets, chamfered to match. */
 .foot-base-left{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .social-row{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.social-row .soc-sep{width:1px;height:24px;background:var(--line);align-self:center;margin:0 4px}
 .social-row a{display:grid;place-items:center;width:40px;height:40px;padding:0;color:var(--muted);
   border:1px solid var(--line);clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
   transition:color var(--t-tap,.12s) ease,border-color var(--t-tap,.12s) ease,background var(--t-tap,.12s) ease}
@@ -629,7 +630,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;font-size:.88rem;col
 
 /* 1 · hero entrance (CSS-only) */
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes unmask{from{clip-path:inset(0 0 102% 0)}to{clip-path:inset(0 0 -0.1em 0)}}
+@keyframes unmask{from{clip-path:inset(0 0 102% 0)}to{clip-path:none}}
 /* Hero entrance. Gated like every other animation in this file — without the
    no-preference wrap these ran for reduced-motion users, the one rule that
    wasn't covered. Ungated, the hero is simply already in place. */
@@ -1285,25 +1286,33 @@ html.vt-out body{animation:vt-out 200ms var(--e-press) both}
 /* Homepage hero: one opaque, full-bleed shop photograph with a separate
    solid copy panel. The image is never faded to make the text readable. */
 .hero{overflow:hidden;min-height:0}
-.hero .hero-grid{position:absolute;inset:0;z-index:2;display:flex;align-items:center;width:100%;padding:clamp(28px,4vw,64px) 24px}
+.hero .hero-grid{position:relative;z-index:2;width:100%;padding:clamp(48px,6vw,88px) 24px}
+.hero .hero-grid::before{display:none}
 .hero .hero-grid>*{max-width:none}
-.hero-copy{position:relative;flex:none;width:min(580px,48vw);min-width:0;padding:clamp(28px,3.5vw,48px);background:var(--bg);border:1px solid var(--line-strong);clip-path:var(--chamfer);box-shadow:0 24px 64px -42px rgba(23,24,27,.75);container-type:inline-size}
-.hero-copy::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--livery)}
-.hero .hero-copy h1{font-size:clamp(2.4rem,7.2cqi,4.5rem)}
+.hero-copy{position:relative;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px 64px;align-items:end;container-type:inline-size}
+.hero-copy::before{display:none}
+.hero .hero-copy .label{grid-column:1/-1;background:none;color:var(--fg);padding:0;clip-path:none;font-size:.75rem;letter-spacing:.12em}
+.hero .hero-copy h1{font-size:clamp(2.5rem,5.3vw,5rem);line-height:1.04;letter-spacing:-.045em;text-transform:none;animation:none;clip-path:none;grid-column:1;grid-row:2}
+.hero .hero-copy h1 em{background:none;color:var(--fg);padding:0;font-weight:500}
+.hero .hero-proof{grid-column:1;grid-row:3;margin:0;font-size:.9rem}
+.hero .hero-copy .hero-sub{grid-column:2;grid-row:2/4;display:block;border:0;margin:0;padding:0}
+.hero .hero-sub p{font-family:var(--display);font-size:1.1rem;line-height:1.6;max-width:34ch}
+.hero .hero-ctas{margin-top:24px;gap:12px}
+.hero .hero-ctas a{font-size:.9rem;letter-spacing:.03em;padding:16px 22px}
 .hero .hero-copy h1 .hl,.hero .hero-copy h1 em{display:block;white-space:normal;width:fit-content;max-width:100%}
 .hero .hero-copy .hero-sub{max-width:100%}
 .review-highlight{color:inherit;padding:0 .04em;background:linear-gradient(transparent 42%,rgba(255,194,31,.46) 42%,rgba(255,194,31,.46) 90%,transparent 90%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hero-shop-photo{position:relative;z-index:0;display:block;width:100%;aspect-ratio:1853/1042;margin:0;overflow:hidden;background:#ddd}
-.hero-shop-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:1;filter:none}
+.hero-shop-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 50%;opacity:1;filter:none}
 @keyframes hero-photo-depth{from{transform:scale(1.015) translateY(-.35%)}to{transform:scale(1.015) translateY(.35%)}}
 @media(prefers-reduced-motion:no-preference){
   @supports(animation-timeline:view()){
-    .hero-shop-photo img{animation:hero-photo-depth linear both;animation-timeline:view();animation-range:cover 0% cover 100%;will-change:transform}
+    .hero-shop-photo{animation:hero-photo-depth linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
   }
 }
 @media(max-width:899px){
   .hero .hero-grid{position:relative;inset:auto;display:block;padding:clamp(42px,10vw,68px) 24px}
-  .hero-copy{width:100%;max-width:100%;padding:0;background:transparent;border:0;clip-path:none;box-shadow:none}
+  .hero-copy{display:flex;flex-direction:column;align-items:start;gap:20px;width:100%;max-width:100%;padding:0;background:transparent;border:0;clip-path:none;box-shadow:none}
   .hero-copy::before{display:none}
   .hero-shop-photo img{object-position:50% 50%}
 }
@@ -1328,7 +1337,7 @@ html.vt-out body{animation:vt-out 200ms var(--e-press) both}
   .strip .wrap{justify-content:center;padding-left:12px;padding-right:12px}
 }
 @media(max-width:400px){
-  .wordmark{font-size:clamp(.82rem,4.5vw,1.02rem)}
+  .wordmark{font-size:clamp(.82rem,4.5vw,1.02rem);gap:4px}
   .wordmark-txt{margin-left:0}
   .btn{max-width:100%;padding:14px 18px;text-align:center;white-space:normal;overflow-wrap:anywhere}
   .svc-detail>div{min-width:0}
@@ -1347,14 +1356,72 @@ html.vt-out body{animation:vt-out 200ms var(--e-press) both}
   .foot-base-left{min-width:0;width:100%}
 }
 
+/* Interior-page composition: readable type, usable column width, restrained
+   livery at the edge rather than oversized decoration behind the content. */
+.page-hero .wrap{padding-top:clamp(40px,5vw,76px);padding-bottom:clamp(48px,6vw,88px)}
+.page-hero .wrap>*{max-width:100%}
+.page-hero .wrap::before{display:none}
+.page-hero .sweep{left:auto;right:0;width:26%;opacity:.18;pointer-events:none}
+.page-hero .hero-office{left:68%;opacity:1}
+.page-hero .hero-office::after{background:linear-gradient(90deg,var(--bg-2),transparent 50%)}
+.page-hero h1,.page-hero.service-hero h1,.page-hero.service-hero-prepurchase h1{
+  font-size:clamp(2.25rem,5vw,4.75rem);font-weight:800;line-height:1.08;
+  letter-spacing:-.04em;text-transform:none;overflow-wrap:normal;animation:none;clip-path:none;
+  max-width:18ch!important;margin-top:20px}
+.page-hero .intro{font-family:var(--display);font-size:1.08rem;line-height:1.65;
+  max-width:58ch;color:var(--fg);opacity:1;margin-top:24px}
+.page-hero .label{color:var(--fg);font-size:.74rem;letter-spacing:.1em}
+.page-hero .crumb{margin-bottom:24px}
+.svc-city{font-weight:500;color:var(--muted)}
+.section h2,.svc-detail h2{font-size:clamp(1.9rem,3.5vw,3.4rem);line-height:1.12;
+  letter-spacing:-.035em;text-transform:none;text-wrap:balance}
+.section h3,.svc-detail h3{line-height:1.2;letter-spacing:-.015em;text-transform:none}
+.svc-detail{padding-top:48px;padding-bottom:48px}
+.svc-detail aside{line-height:1.65}
+.section .svc-aside h2{font-size:1.75rem;letter-spacing:-.02em;line-height:1.2}
+.about-grid{gap:clamp(32px,6vw,88px);align-items:start}
+.about .plate{letter-spacing:.08em;line-height:1.6;outline:none;padding:14px 0;border-width:0 0 1px}
+.kv dd{font-size:1.1rem;line-height:1.5;letter-spacing:0;text-transform:none}
+.hours-row{font-family:var(--display);font-size:1.05rem;line-height:1.5}
+.map-frame{border-radius:16px;overflow:hidden;max-width:1240px;width:calc(100% - 48px);margin:56px auto 0;border:1px solid var(--line)}
+.featured{align-items:start;gap:24px}
+.qcard{border-radius:14px;overflow:hidden}
+.qcard .qname,.qcard.big .qname,.svc-proof .qname{color:#191a1d}
+.qcard .qmeta,.qcard.big .qmeta,.qcard .qsrc-link,.qcard.big .qsrc-link{color:#52545b}
+.qcard,.qcard.big{background:#fbfaf6;color:#191a1d}
+.qcard blockquote,.qcard.big blockquote{color:#191a1d;line-height:1.65}
+.qcard .qbody{padding:clamp(22px,3vw,36px)}
+.commit h2,.commit .commit-intro,.commit .btn{color:#f4f1ea}
+.commit .label{color:#f7c948}
+.commit .btn{border-color:#b9bcc2}
+.about-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:center}
+.about-hero .wrap>*{grid-column:1}
+.about-hero .about-shop{grid-column:2;grid-row:1/5;width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 8px #191a1d0a,0 20px 40px -24px #191a1d40}
+.about-hero h1{font-size:clamp(2.25rem,4vw,3.75rem)}
+@media(max-width:760px){
+  .about-hero .wrap{display:block}
+  .about-hero .about-shop{margin-top:32px}
+  .page-hero .hero-office{display:none}
+  .page-hero .sweep{width:36%;opacity:.12}
+  .page-hero h1,.page-hero.service-hero h1{font-size:clamp(2rem,8.5vw,3.3rem)}
+  .page-hero .intro{font-size:1rem}
+  .featured{grid-template-columns:minmax(0,1fr)}
+  .map-frame{width:calc(100% - 32px);margin-top:36px}
+}
+
+/* privacy/legal prose */
+.prose h2{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:34px 0 10px}
+.prose p{margin:0 0 14px;line-height:1.65}
+.prose a{text-decoration:underline}
+
+
 /* line-break guard: buttons balance instead of dropping a lone word */
 .btn{text-wrap:balance}
 
-/* Retina badge upgrade (logo-speed pass): on screens at 2x density or above,
-   the light theme paints the double-size dark badge instead of the 300px one,
-   so the footer and links-page hero badge stay sharp on retina phones. The
-   shine-sweep masks get the same upgrade in both themes. Additive only — the
-   1x rules above still serve non-retina screens. */
+/* Retina badge upgrade: on screens at 2x density or above, the light theme paints
+   the double-size dark badge instead of the 300px one, so the footer and links-page
+   hero badge stay sharp on retina phones. The shine-sweep masks get the same upgrade
+   in both themes. Additive only: the 1x rules above still serve non-retina screens. */
 @media (min-resolution:2dppx){
   :root[data-theme="light"] .mark{content:url(/assets/logo-dark@2x.png)}
   :root[data-theme="light"] .foot-mark{content:url(/assets/logo-dark@2x.png)}
